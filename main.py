@@ -23,6 +23,9 @@ def main() -> None:
         raise ValueError("entry must not be only whitespace")
     if "\n" in ENTRY:
         raise ValueError("entry must be a single line")
+    if ENTRY != ENTRY.strip():
+        raise ValueError("entry must not have surrounding whitespace")
+    compile(ENTRY, "<entry>", "exec")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
